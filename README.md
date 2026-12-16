@@ -20,6 +20,10 @@ The experiment characterizes a positive-edge-triggered transmission-gate D flip-
 
 At 5.8 ps data lead, Q took 93.78 ps to rise. At 5.7 ps, Q stayed below half supply through the 4.79 ns simulation endpoint. Those two cases illustrate delayed resolution and a missed capture. Estimating a metastability failure rate would require additional evidence. The measurements file leaves the delay field empty for a missing transition. [All 62 sweep runs](results/measurements/setup_results.csv)
 
+## Milestone 2 · Inverter-driven sampler bank
+
+The 10- and 15-DFF banks share one data signal and use two CMOS inverters per clock delay cell. Measured adjacent clock spacings are **4.69–6.99 ps**. The 15-DFF bank captures on the first local clock at 14 of 15 taps. A timing sweep of the first inverter-driven output, Q2, shows a **0.373 V dip 5.74 ps after its second rising clock edge**. [Run guide and measured results](docs/inverter-clock-taps.md)
+
 ## Reproduce the experiment
 
 1. Obtain the reference model from CROW and put it beside the circuits in `simulations/ff-timing/`. Compare its SHA-256 fingerprint. [Model source and instructions](models/README.md)
@@ -31,6 +35,7 @@ At 5.8 ps data lead, Q took 93.78 ps to rise. At 5.7 ps, Q stayed below half sup
 | Directory | Contents |
 | --- | --- |
 | `simulations/ff-timing/` | Device, inverter and flip-flop LTspice sources together with their relative includes |
+| simulations/inverter-taps/ | Editable 10- and 15-DFF inverter banks and the Q2 timing sweeps |
 | `models/` | Model provenance, acquisition instructions and expected hash |
 | `scripts/` | Windows LTspice runner, Python waveform analysis and plotting |
 | `results/` | Figures, numerical measurements and selected LTspice log transcripts |
@@ -40,7 +45,7 @@ LTspice produces the waveforms. Python and NumPy extract crossings. ReportLab, p
 
 ## Current progress and scope
 
-We have reproduced the inverter locally. The next milestone is an independent rerun of the flip-flop pattern and setup sweep, followed by review of the capture boundary. Instructor acceptance of this predictive model is pending. [Progress log](docs/progress-log.md) · [Issue list](docs/issues.md)
+The latest verified run covers the inverter-driven bank and the Q2 dip sweep. Independent partner reproduction can start with the inverter bank and then the eight-step Q2 sweep. [Partner run guide](docs/inverter-clock-taps.md) · [Progress log](docs/progress-log.md)
 
 This is an academic circuit experiment. The public model describes predictive planar bulk CMOS. Official TSMC N16 FinFET characterization requires foundry technology data. The results above apply to this flip-flop and testbench at the stated operating point.
 
