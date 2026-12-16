@@ -3,7 +3,7 @@
 ## 2026-12-16 · Inverter-driven clock taps
 
 - Checked the approved 15-DFF workbook against the archived ideal-tap LTspice run. Fourteen Q outputs captured on their first cycle. The LTspice 24.0.12 rerun captured at 13 taps and showed a different CLK2 crossing.
-- Built and ran transistor inverter versions with the verified 0.7 V PTM bulk BSIM4 card. The 10-DFF run captured on all first edges. The 15-DFF run captured on 14 first edges with a 94.83 ps clock span.
+- Adapted the partner’s approved Draft1 layouts in place for the inverter clock taps and ran them with the verified 0.7 V PTM bulk BSIM4 card. The 10-DFF run captured on all first edges. The 15-DFF run captured on 14 first edges with a 94.83 ps clock span.
 - Measured Q2 near the first-cycle capture boundary. At 3.357 ps of actual data lead, its dip bottomed at 0.373 V, 5.74 ps after its second local clock. The measured dip behavior covers Q2. [Run guide and results](inverter-clock-taps.md)
 
 ## 2026-11-22 · Flip-flop characterization baseline

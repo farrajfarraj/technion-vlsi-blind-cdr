@@ -1,17 +1,28 @@
 Version 4
 SymbolType BLOCK
-RECTANGLE Normal -64 -48 64 48
-WINDOW 0 0 -63 Bottom 2
-TEXT 0 0 Center 2 2 INV
+LINE Normal -64 0 -52 0
+LINE Normal -52 -16 -52 16
+LINE Normal -52 -16 -24 0
+LINE Normal -52 16 -24 0
+CIRCLE Normal -24 -4 -16 4
+LINE Normal -16 0 4 0
+LINE Normal 4 -16 4 16
+LINE Normal 4 -16 32 0
+LINE Normal 4 16 32 0
+CIRCLE Normal 32 -4 40 4
+LINE Normal 40 0 64 0
+LINE Normal 0 -32 0 -18
+LINE Normal 0 32 0 18
+WINDOW 0 -20 -47 Left 2
 PIN -64 0 LEFT 8
 PINATTR PinName A
 PINATTR SpiceOrder 1
 PIN 64 0 RIGHT 8
 PINATTR PinName Y
 PINATTR SpiceOrder 2
-PIN 0 -48 LEFT 8
+PIN 0 -32 LEFT 8
 PINATTR PinName VDD
 PINATTR SpiceOrder 3
-PIN 0 48 LEFT 8
+PIN 0 32 LEFT 8
 PINATTR PinName VSS
 PINATTR SpiceOrder 4
